@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Just This Once</title>
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+color:white;
+font-family:Arial, sans-serif;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+max-width:650px;
+padding:40px;
+animation:fadeIn 1.5s;
+}
+
+button{
+padding:12px 28px;
+margin-top:25px;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+background:#ff4d6d;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+<h1>Do You Love Me?</h1>
+<br>
+<button onclick="nextPage()">No</button>
+</div>
+
+<script>
+let page = 1;
+
+function nextPage(){
+page++;
+let content = document.getElementById("content");
+
+if(page === 2){
+content.innerHTML = `
+<h2>It's okay.</h2>
+<p>I already knew the answer.</p>
+<button onclick="nextPage()">Continue</button>
+`;
+}
+
+else if(page === 3){
+content.innerHTML = `
+<h2>I didn't make this to change anything.</h2>
+<p>I just wanted to speak once… honestly.</p>
+<button onclick="nextPage()">Continue</button>
+`;
+}
+
+else if(page === 4){
+content.innerHTML = `
+<h2>You were important to me.</h2>
+<p>Maybe more than you ever realized.</p>
+<button onclick="nextPage()">Continue</button>
+`;
+}
+
+else if(page === 5){
+content.innerHTML = `
+<h2>I respect your life.</h2>
+<p>I respect your choices.</p>
+<p>And I genuinely hope you're happy.</p>
+<button onclick="nextPage()">Last Page</button>
+`;
+}
+
+else if(page === 6){
+content.innerHTML = `
+<h2>That's it.</h2>
+<p>No expectations.</p>
+<p>No pressure.</p>
+<p>Just my truth.</p>
+`;
+}
+}
+</script>
+
+</body>
+</html>
